@@ -1,33 +1,54 @@
 <!doctype html>
 <html lang="id">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#071316">
-<title>INDOWB — Jelajah Indonesia</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102d38"><title>INDOWB — Jelajah Indonesia</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071316}
-body{display:grid;place-items:center}
-main{position:relative;width:100%;height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at center,#19373b 0%,#071316 75%);overflow:hidden}
-video{display:block;width:100%;height:100%;object-fit:contain;background:#071316}
-#sound{position:absolute;right:18px;bottom:18px;z-index:2;border:1px solid #ffffff55;background:#071316aa;color:white;border-radius:30px;padding:10px 15px;font:600 12px Arial;letter-spacing:.4px;backdrop-filter:blur(8px)}
-#sound:active{transform:scale(.96)}
-@media(orientation:portrait){video{width:100%;height:100%;object-fit:contain}}
-</style>
-</head>
-<body>
-<main>
-<video id="reference" autoplay muted loop playsinline preload="auto">
-<source src="./reference.mp4" type="video/mp4">
-Browser kamu tidak mendukung pemutaran video.
-</video>
-<button id="sound" type="button">Aktifkan suara</button>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#102d38;color:white;font-family:Arial,Helvetica,sans-serif}
+#app{position:relative;width:100%;height:100dvh;overflow:hidden;background:radial-gradient(ellipse at center,#245563,#102d38)}
+#visual{position:absolute;inset:0;display:grid;place-items:center}
+video{width:100%;height:100%;object-fit:contain;display:block}
+header{position:absolute;z-index:5;top:0;left:0;right:0;padding:22px clamp(16px,4vw,54px);display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#06242b88,transparent)}
+.brand{font-size:12px;font-weight:800;letter-spacing:2px;display:flex;align-items:center;gap:9px}.flag{width:17px;height:11px;border-radius:2px;background:linear-gradient(#e83c47 50%,white 50%)}
+nav{display:flex;gap:clamp(8px,2.2vw,28px)}nav button,.sound{border:0;background:transparent;color:#fff;font-size:10px;letter-spacing:1.2px;font-weight:700;cursor:pointer;padding:8px 2px;opacity:.78}nav button.active,nav button:hover{opacity:1;border-bottom:1px solid white}
+#info{position:absolute;z-index:4;top:17%;right:6%;width:min(230px,27vw);text-align:left;text-shadow:0 2px 15px #183f4d}
+#info h1{font-size:clamp(23px,4vw,43px);margin:0 0 8px;letter-spacing:-1.5px}
+#info p{font-size:clamp(10px,1.1vw,13px);line-height:1.65;margin:0}
+#actions{position:absolute;z-index:6;left:50%;bottom:4%;transform:translateX(-50%);display:flex;gap:9px;align-items:center;justify-content:center;width:max-content;max-width:94vw}
+.place{border:1px solid #ffffff80;background:#0b2938a8;color:white;padding:10px 14px;border-radius:24px;font-size:10px;letter-spacing:.5px;cursor:pointer;backdrop-filter:blur(10px);transition:.25s}
+.place.active,.place:hover{background:#fff;color:#16343a;transform:translateY(-4px);box-shadow:0 8px 20px #061b2777}
+#sound{position:absolute;z-index:7;right:18px;bottom:18px;border:1px solid #ffffff77;background:#0b2938a8;color:#fff;border-radius:30px;padding:9px 13px;font-size:10px;cursor:pointer;backdrop-filter:blur(10px)}
+#hint{position:absolute;z-index:4;left:5%;bottom:5%;font-size:9px;letter-spacing:1.4px;text-shadow:0 2px 8px #123}
+@media(max-width:650px){header{padding:15px 16px}.brand{font-size:10px}nav{gap:10px}nav button{font-size:8px;letter-spacing:.5px}#info{top:14%;right:5%;width:42vw}#info h1{font-size:25px}#info p{font-size:10px;line-height:1.45}#actions{bottom:7%;gap:5px;flex-wrap:wrap;width:92vw}.place{padding:9px 11px;font-size:9px}#hint{display:none}#sound{right:12px;bottom:12px}}
+@media(orientation:portrait){video{object-fit:contain}}
+</style></head>
+<body><main id="app">
+<div id="visual"><video id="movie" autoplay muted loop playsinline preload="auto"><source src="./reference.mp4" type="video/mp4"></video></div>
+<header><div class="brand"><i class="flag"></i> INDONESIA</div><nav id="nav"><button class="active" data-scene="0">HOME</button><button data-scene="0">WEST JAVA</button><button data-scene="1">PAPUA</button><button data-scene="2">BORNEO</button><button data-scene="3">JAKARTA</button></nav></header>
+<section id="info"><h1 id="heading">WEST JAVA</h1><p id="copy">Jelajahi keindahan alam dan warisan budaya Indonesia. Pilih wilayah untuk menjelajah.</p></section>
+<div id="hint">PILIH WILAYAH UNTUK MENJELAJAH</div>
+<div id="actions"><button class="place active" data-scene="0">01 · West Java</button><button class="place" data-scene="1">02 · Papua</button><button class="place" data-scene="2">03 · Borneo</button><button class="place" data-scene="3">04 · Jakarta</button></div>
+<button id="sound">Suara: mati</button>
 </main>
 <script>
-const v=document.getElementById('reference'),b=document.getElementById('sound');
-v.play().catch(()=>{});
-b.addEventListener('click',()=>{v.muted=!v.muted;b.textContent=v.muted?'Aktifkan suara':'Matikan suara';if(!v.paused)v.play().catch(()=>{})});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)v.play().catch(()=>{})});
-</script>
-</body>
-</html>
+const movie=document.getElementById('movie'),heading=document.getElementById('heading'),copy=document.getElementById('copy');
+const scenes=[
+{name:'WEST JAVA',text:'Jelajahi lanskap hijau, pegunungan, dan kekayaan budaya Jawa Barat.',start:0,end:6.7},
+{name:'PAPUA',text:'Temukan pegunungan megah, rumah tradisional, dan budaya Papua.',start:6.7,end:12.4},
+{name:'BORNEO',text:'Masuki hutan tropis dan kenali warisan budaya masyarakat Dayak.',start:12.4,end:18.1},
+{name:'JAKARTA',text:'Jelajahi wajah ibu kota, bangunan bersejarah, dan kehidupan kota.',start:18.1,end:23.43}
+];
+let current=0,segmentLoop=null;
+function selectScene(index){
+ current=(index+4)%4;const s=scenes[current];heading.textContent=s.name;copy.textContent=s.text;
+ document.querySelectorAll('[data-scene]').forEach(b=>b.classList.toggle('active',Number(b.dataset.scene)===current));
+ const seek=()=>{movie.currentTime=s.start+.08;movie.play().catch(()=>{})};
+ if(movie.readyState>=1)seek();else movie.addEventListener('loadedmetadata',seek,{once:true});
+}
+movie.addEventListener('timeupdate',()=>{const s=scenes[current];if(movie.currentTime>=s.end){movie.currentTime=s.start+.05;movie.play().catch(()=>{})}});
+document.querySelectorAll('[data-scene]').forEach(b=>b.addEventListener('click',()=>selectScene(Number(b.dataset.scene))));
+document.getElementById('sound').addEventListener('click',e=>{movie.muted=!movie.muted;e.currentTarget.textContent=movie.muted?'Suara: mati':'Suara: hidup';movie.play().catch(()=>{})});
+let startX=0;document.getElementById('app').addEventListener('touchstart',e=>startX=e.touches[0].clientX,{passive:true});
+document.getElementById('app').addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>75)selectScene(current+(dx<0?1:-1))},{passive:true});
+selectScene(0);
+</script></main></body></html>
