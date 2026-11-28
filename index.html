@@ -37,7 +37,7 @@ function papuaHouseCluster(){house(370,291,1.05,'papua');house(435,300,.9,'papua
 function longhouse(){ctx.save();ctx.translate(384,284);rect(-68,-35,136,29,'#9b704b');poly([[-78,-35],[0,-83],[78,-35]],'#69463c');poly([[-70,-38],[0,-72],[70,-38]],'#a27446');for(let x=-59;x<=59;x+=19){line(x,-35,x,-2,'#77523b',3);line(x,-31,x,-13,'#e1bc81',1)}rect(-12,-32,24,23,'#57433a');ctx.restore()}
 function monas(){rect(390,198,14,66,'#eee6d2');rect(386,214,22,6,'#d8cdb7');poly([[388,198],[397,179],[406,198]],'#f3eee0');rect(394,170,7,11,'#d9a84d')}
 function flag(x,y){line(x,y,x,y-48,'#eee',2);poly([[x,y-48],[x+23,y-42],[x,y-36]],'#e83943');poly([[x,y-36],[x+23,y-30],[x,y-24]],'#fff')}
-function drawScene(t){const d=data[sceneIndex];let elapsed=(t-sceneStart)/1000;let auto=elapsed>6.2&&!manual;if(auto){sceneIndex=(sceneIndex+1)%4;sceneStart=t;elapsed=0;manual=false;updateUI()}
+function drawScene(t){const d=data[sceneIndex];let elapsed=(t-sceneStart)/1000;if(manual&&elapsed>8)manual=false;let auto=elapsed>6.2&&!manual;if(auto){sceneIndex=(sceneIndex+1)%4;sceneStart=t;elapsed=0;manual=false;updateUI()}
 let phase=elapsed%6.2;let z=phase>2&&phase<4.6?1+Math.sin((phase-2)/2.6*Math.PI)*1.15:1;zoom+=(z-zoom)*.045;
 ctx.setTransform(scale,0,0,scale,(canvas.width-W*scale)/2,(canvas.height-H*scale)/2);
 let grad=ctx.createLinearGradient(0,0,0,576);grad.addColorStop(0,d.bg[0]);grad.addColorStop(.62,d.bg[1]);grad.addColorStop(1,d.bg[2]);ctx.fillStyle=grad;ctx.fillRect(0,0,768,576);
