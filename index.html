@@ -1,149 +1,33 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>INDONESIA — Explore the Archipelago</title>
-<style>*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{font-family:Arial,Helvetica,sans-serif;background:#20b9bb;color:#fff}#app{position:relative;width:100%;height:100dvh;min-height:520px;overflow:hidden;background:linear-gradient(180deg,#149db5 0%,#28c8bd 63%,#a2f2c8 100%);transition:background 1.3s}canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y}.top{position:absolute;z-index:8;left:4.2%;right:4.2%;top:25px;height:28px;display:flex;align-items:center;justify-content:space-between;font-size:10px;letter-spacing:1.5px;font-weight:700;text-shadow:0 1px 8px #164f5b55}.brand{display:flex;gap:9px;align-items:center}.flag{width:18px;height:12px;background:linear-gradient(#ef3340 50%,#fff 50%);border-radius:2px;box-shadow:0 2px 6px #1238}.nav{display:flex;gap:clamp(14px,2.5vw,34px);opacity:.94}.nav span{position:relative;cursor:pointer;transition:opacity .2s}.nav span:hover{opacity:.65}.nav span:nth-child(3):after{content:'';position:absolute;left:0;right:0;bottom:-7px;height:1px;background:#fff}.menu{display:none;font-size:19px}.hero{position:absolute;z-index:4;left:7.3%;top:15%;pointer-events:none;text-shadow:0 3px 22px #164f5b20}.hero h1{font-size:clamp(38px,7vw,82px);line-height:.86;letter-spacing:-3px;margin:0;font-weight:900;max-width:55vw}.number{font-size:clamp(50px,8vw,94px);font-weight:200;line-height:1.05;color:#ffffff30;letter-spacing:-5px;margin-top:8px}.description{position:absolute;z-index:4;right:7.5%;top:18%;width:min(225px,25vw);font-size:clamp(10px,1.1vw,13px);line-height:1.8;color:#fff;text-shadow:0 2px 12px #164f5b35}.dots{display:flex;gap:8px;margin-top:17px}.dots i{width:8px;height:8px;border:1px solid #fff;border-radius:50%}.dots i:first-child{background:#fff}.gallery{position:absolute;z-index:7;bottom:2.8%;left:50%;transform:translateX(-50%);width:min(690px,76vw);height:26%;display:flex;align-items:flex-end;justify-content:center;gap:clamp(8px,1.6vw,17px);pointer-events:auto;perspective:900px}.card{position:relative;width:22%;height:82%;background:#fff;padding:8px 8px 23px;color:#333;box-shadow:0 8px 22px #174e5360;border-radius:2px;transform:rotate(var(--r)) translateY(var(--y));cursor:pointer;transition:transform .45s cubic-bezier(.2,.8,.2,1),height .45s,box-shadow .45s}.card:hover,.card.active{transform:rotate(0) translateY(-13px) scale(1.035);height:94%;z-index:2;box-shadow:0 16px 30px #174e5366}.card img{width:100%;height:76%;object-fit:cover;display:block;background:#b6d8cb}.card b{display:block;font-size:clamp(8px,1vw,11px);margin-top:7px;letter-spacing:.2px}.card small{display:block;font-size:clamp(6px,.75vw,8px);color:#888;margin-top:3px;letter-spacing:.4px}.pin{position:absolute;width:9px;height:9px;border-radius:50%;background:#ed906b;border:2px solid white;top:-5px;left:calc(50% - 4px);box-shadow:0 1px 4px #3335}.hint{position:absolute;right:4.2%;bottom:4%;font-size:8px;letter-spacing:1.5px;opacity:.7;z-index:4}.top,.hero,.description,.hint{user-select:none}@media(max-width:700px){#app{min-height:0}.top{top:18px;left:5%;right:5%;font-size:8px}.nav{gap:12px}.nav span:nth-child(n+4){display:none}.hero{left:6%;top:16%}.hero h1{font-size:clamp(36px,10vw,58px);max-width:90vw;letter-spacing:-2px}.number{font-size:62px;margin-top:3px}.description{top:31%;left:6%;right:auto;width:55%;font-size:10px;line-height:1.55}.dots{margin-top:9px}.gallery{width:94vw;height:23%;bottom:3%;gap:5px}.card{padding:5px 5px 16px;width:24%;height:78%}.card:hover,.card.active{height:90%;transform:rotate(0) translateY(-8px) scale(1.02)}.card b{font-size:7px;margin-top:5px}.card small{font-size:5px}.hint{display:none}}@media(max-height:520px){.hero{top:13%}.description{top:16%}.gallery{height:28%}.card{padding-bottom:15px}}\n/* polished tactile finish */\n#scene{filter:saturate(1.08) contrast(1.035)}.card{background:linear-gradient(145deg,#fff 0%,#f4f1e8 100%);border:1px solid #e6e0d3;box-shadow:0 12px 28px #143d4d55,inset 0 0 0 1px #ffffff}.card img{filter:saturate(1.13) contrast(1.06)}.description{max-width:240px;text-shadow:0 2px 14px #243c5555}.hero h1{text-shadow:0 3px 24px #153e4a35}.gallery{filter:drop-shadow(0 8px 12px #153d4d22)}@media(max-width:700px){.description{top:32%;width:58%;font-size:11px;line-height:1.7}.hero{top:15%}.gallery{bottom:3.5%;height:24%}.card{border-radius:3px;padding:6px 6px 17px}.card img{border:1px solid #e8e4d9}}</style></head><body><main id="app"><canvas id="scene"></canvas><header class="top"><div class="brand"><i class="flag"></i> INDONESIA</div><nav class="nav"><span>Home</span><span>About</span><span>Explore</span><span>Tours</span><span>Gallery</span></nav><div class="menu">☰</div></header><section class="hero"><h1 id="title">WEST JAVA</h1><div class="number" id="number">01</div></section><aside class="description"><span id="desc">Discover the natural beauty and cultural heritage of Indonesia.</span><div class="dots"><i></i><i></i></div></aside><section class="gallery" id="gallery"></section><div class="hint">SCROLL OR SWIPE TO EXPLORE</div></main>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071316">
+<title>INDOWB — Jelajah Indonesia</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#071316}
+body{display:grid;place-items:center}
+main{position:relative;width:100%;height:100dvh;display:grid;place-items:center;background:radial-gradient(ellipse at center,#19373b 0%,#071316 75%);overflow:hidden}
+video{display:block;width:100%;height:100%;object-fit:contain;background:#071316}
+#sound{position:absolute;right:18px;bottom:18px;z-index:2;border:1px solid #ffffff55;background:#071316aa;color:white;border-radius:30px;padding:10px 15px;font:600 12px Arial;letter-spacing:.4px;backdrop-filter:blur(8px)}
+#sound:active{transform:scale(.96)}
+@media(orientation:portrait){video{width:100%;height:100%;object-fit:contain}}
+</style>
+</head>
+<body>
+<main>
+<video id="reference" autoplay muted loop playsinline preload="auto">
+<source src="./reference.mp4" type="video/mp4">
+Browser kamu tidak mendukung pemutaran video.
+</video>
+<button id="sound" type="button">Aktifkan suara</button>
+</main>
 <script>
-const canvas=document.getElementById('scene'),ctx=canvas.getContext('2d'),app=document.getElementById('app');
-let W=768,H=576,scale=1,sceneIndex=0,sceneStart=performance.now(),zoom=0,manual=false,last=0;
-const data=[
-{title:'WEST JAVA',num:'01',desc:'Discover the beauty of West Java, where lush landscapes meet rich culture.',bg:['#079db9','#18b6ba','#a2f0c8'],cards:['Wayang Golek','Traditional House','Gedung Sate','Green Highlands'],kind:'west'},
-{title:'PAPUA',num:'02',desc:'Explore the majestic highlands, indigenous traditions and natural wonders of Papua.',bg:['#4059d8','#347ed4','#80e9dd'],cards:['Bird of Paradise','Honai House','Baliem Valley','Mountain Life'],kind:'papua'},
-{title:'BORNEO',num:'03',desc:'Discover the rainforest, wildlife and living traditions of the people of Borneo.',bg:['#bd54bb','#e77b9d','#ffd09d'],cards:['Orangutan','Dayak Longhouse','Rainforest','River Life'],kind:'borneo'},
-{title:'JAKARTA',num:'04',desc:'Experience the vibrant capital, from historic streets to iconic Indonesian culture.',bg:['#a82d9c','#d65ca7','#ffc49c'],cards:['Ondel-Ondel','Kota Tua','Monas','Traditional Market'],kind:'jakarta'}];
-function resize(){let d=devicePixelRatio||1;canvas.width=innerWidth*d;canvas.height=innerHeight*d;W=768;H=576;scale=Math.max(canvas.width/W,canvas.height/H);ctx.setTransform(scale,0,0,scale,(canvas.width-W*scale)/2,(canvas.height-H*scale)/2)}addEventListener('resize',resize);resize();
-function poly(points,fill,stroke){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fillStyle=fill;ctx.fill();if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=1;ctx.stroke()}}
-function ellipse(x,y,rx,ry,c){ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fillStyle=c;ctx.fill()}
-function line(x,y,x2,y2,c,w=1){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x2,y2);ctx.strokeStyle=c;ctx.lineWidth=w;ctx.stroke()}
-function cloud(x,y,s=1){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ellipse(-12,2,18,6,'#e8ffff');ellipse(0,-4,14,10,'#f5ffff');ellipse(14,1,19,7,'#fff');ellipse(3,5,26,5,'#d9ffff');ctx.restore()}
-function wave(x,y,s){ctx.strokeStyle='#d8fff2aa';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x,y);ctx.bezierCurveTo(x+14*s,y-5*s,x+22*s,y+5*s,x+36*s,y);ctx.stroke()}
-function mountain(x,y,w,h,c,c2){
-ctx.save();let g=ctx.createLinearGradient(x-w/2,y-h,x+w/2,y);g.addColorStop(0,c2);g.addColorStop(.45,c);g.addColorStop(1,'#284d50');
-poly([[x-w/2,y],[x-w*.18,y-h*.82],[x-w*.04,y-h],[x+w*.08,y-h*.58],[x+w*.25,y-h*.76],[x+w/2,y]],g);
-poly([[x-w*.18,y-h*.82],[x-w*.04,y-h],[x+w*.08,y-h*.58],[x+w*.01,y-h*.7],[x-w*.02,y-h*.62]],'#f3f1df');
-poly([[x-w*.04,y-h],[x+w*.08,y-h*.58],[x+w*.01,y-h*.7],[x-w*.02,y-h*.62]],'#d6e3d8');
-for(let i=0;i<70;i++){let px=x-w*.38+(i*17%(w*.76)),py=y-h*.55+(i*23%(h*.52));line(px,py,px+3,py+5,'#173f4544',.7)}
-ctx.restore()}
-function tree(x,y,s=1,autumn=false){
-ctx.save();ctx.translate(x,y);ctx.scale(s,s);
-let bark=ctx.createLinearGradient(-4,0,4,0);bark.addColorStop(0,'#4e392c');bark.addColorStop(.42,'#a16b43');bark.addColorStop(1,'#553a2a');
-ctx.fillStyle=bark;ctx.beginPath();ctx.moveTo(-4,0);ctx.lineTo(-2,-29);ctx.lineTo(1,-42);ctx.lineTo(4,-27);ctx.lineTo(5,0);ctx.fill();
-for(let i=0;i<5;i++)line(-2+i*1.3,-5,-1+i*1.3,-28,'#e0a36a77',.7);
-const colors=autumn?['#d9783f','#efad55','#b95a37']:['#246d49','#3b9851','#78b95b','#9acb68'];
-for(let i=0;i<18;i++){let a=i*2.399,r=4+(i%5)*2.3,cx=Math.cos(a)*r,cy=-34+Math.sin(a)*r*.75;let g=ctx.createRadialGradient(cx-2,cy-3,1,cx,cy,12);g.addColorStop(0,colors[i%colors.length]);g.addColorStop(1,colors[(i+1)%colors.length]);ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(cx,cy,7+(i%3),8+(i%4),a*.2,0,Math.PI*2);ctx.fill();line(0,-34,cx,cy,'#d4e58b55',.6)}
-ctx.restore()}
-function palm(x,y,s=1){ctx.save();ctx.translate(x,y);ctx.scale(s,s);line(0,0,1,-35,'#946342',3);for(let i=0;i<7;i++){let a=-Math.PI+i*Math.PI/6;ctx.beginPath();ctx.moveTo(1,-35);ctx.quadraticCurveTo(Math.cos(a)*13,-52,Math.cos(a)*28,-38+Math.sin(a)*15);ctx.strokeStyle='#318d58';ctx.lineWidth=3;ctx.stroke()}ctx.restore()}
-function house(x,y,s=1,style='jawa'){ctx.save();ctx.translate(x,y);ctx.scale(s,s);if(style==='papua'){poly([[-24,-8],[-22,-32],[0,-49],[23,-32],[25,-8]],'#9b6540');poly([[-27,-32],[0,-56],[28,-32],[0,-39]],'#b47a42');rect(-5,-23,10,15,'#49352b')}else if(style==='dayak'){rect(-28,-22,56,19,'#a46c42');poly([[-34,-22],[0,-48],[34,-22]],'#59423a');for(let i=-22;i<=22;i+=11)line(i,-20,i,-4,'#e0bd80',1)}else{rect(-25,-20,50,18,'#e7dfc9');poly([[-30,-20],[0,-45],[30,-20]],'#6b5547');rect(-5,-15,10,13,'#6c5543')}ctx.restore()}
-function rect(x,y,w,h,c){ctx.fillStyle=c;ctx.fillRect(x,y,w,h)}
-function person(x,y,s=1,shirt='#e2a14d'){ctx.save();ctx.translate(x,y);ctx.scale(s,s);ellipse(0,-17,4,4,'#a86b4b');rect(-4,-13,8,11,shirt);line(-2,-2,-4,5,'#4b4b48',2);line(2,-2,4,5,'#4b4b48',2);line(-4,-10,-9,-5,'#a86b4b',2);line(4,-10,9,-6,'#a86b4b',2);ctx.restore()}
-function islandBase(){// floating island with layered cliff and green plateau
-ellipse(385,374,247,32,'#176d7c55');poly([[133,292],[175,263],[243,247],[320,238],[393,242],[474,232],[555,250],[627,280],[650,304],[619,337],[563,354],[495,367],[415,371],[330,365],[247,350],[178,329]],'#6f9b55');
-poly([[133,292],[175,263],[243,247],[320,238],[393,242],[474,232],[555,250],[627,280],[650,304],[619,337],[563,354],[495,367],[415,371],[330,365],[247,350],[178,329]],'#8ac45f');
-poly([[133,292],[175,263],[243,247],[320,238],[393,242],[474,232],[555,250],[627,280],[650,304],[619,337],[563,354],[495,367],[415,371],[330,365],[247,350],[178,329]],'#9bcf69');
-poly([[133,292],[178,329],[247,350],[330,365],[415,371],[495,367],[563,354],[619,337],[650,304],[634,342],[570,371],[492,389],[407,393],[321,385],[239,367],[172,343]],'#9b6d60');
-poly([[172,343],[239,367],[321,385],[407,393],[492,389],[570,371],[619,337],[602,362],[551,389],[484,405],[404,408],[322,400],[246,382],[192,360]],'#b17b68');
-for(let i=0;i<9;i++)wave(40+i*82,405+(i%3)*18,.7+(i%3)*.2)}
-function bridge(){// cable bridge
-line(265,280,265,206,'#f4f5e9',4);line(474,278,474,211,'#f4f5e9',4);line(265,210,474,280,'#f4f5e9',1);line(474,211,265,280,'#f4f5e9',1);line(244,280,492,280,'#fff',3);for(let i=0;i<9;i++){let x=275+i*23;line(x,280,x,286,'#fff',1)}}
-function gedung(){rect(343,248,150,27,'#f5f0e6');rect(355,225,125,24,'#fff');for(let x=354;x<482;x+=13){rect(x,232,5,10,'#708e91')}rect(382,207,40,18,'#eee8db');rect(395,189,14,18,'#f4eee2');poly([[391,189],[402,179],[413,189]],'#5e5551');rect(347,220,8,28,'#ddd4c5');rect(470,219,8,29,'#ddd4c5');for(let x=360;x<480;x+=18)rect(x,254,6,17,'#b1c2bd')}
-function papuaHouseCluster(){house(370,291,1.05,'papua');house(435,300,.9,'papua');house(312,300,.8,'papua')}
-function longhouse(){ctx.save();ctx.translate(384,284);rect(-68,-35,136,29,'#9b704b');poly([[-78,-35],[0,-83],[78,-35]],'#69463c');poly([[-70,-38],[0,-72],[70,-38]],'#a27446');for(let x=-59;x<=59;x+=19){line(x,-35,x,-2,'#77523b',3);line(x,-31,x,-13,'#e1bc81',1)}rect(-12,-32,24,23,'#57433a');ctx.restore()}
-function monas(){rect(390,198,14,66,'#eee6d2');rect(386,214,22,6,'#d8cdb7');poly([[388,198],[397,179],[406,198]],'#f3eee0');rect(394,170,7,11,'#d9a84d')}
-function flag(x,y){line(x,y,x,y-48,'#eee',2);poly([[x,y-48],[x+23,y-42],[x,y-36]],'#e83943');poly([[x,y-36],[x+23,y-30],[x,y-24]],'#fff')}
-function materialTextures(kind){
-  // Textured grass: layered color patches, individual blades and tiny flowers.
-  ctx.save();
-  ctx.beginPath();ctx.moveTo(133,292);[[175,263],[243,247],[320,238],[393,242],[474,232],[555,250],[627,280],[650,304],[619,337],[563,354],[495,367],[415,371],[330,365],[247,350],[178,329]].forEach(p=>ctx.lineTo(p[0],p[1]));ctx.closePath();ctx.clip();
-  for(let i=0;i<1200;i++){
-    const x=130+(i*73%535),y=238+(i*97%145),r=1+(i%5)*.7;
-    ctx.fillStyle=['#d8e98735','#356f3e28','#eff0a044','#55984c38'][i%4];
-    ctx.beginPath();ctx.ellipse(x,y,r*1.8,r*.8,(i%9)*.2,0,Math.PI*2);ctx.fill();
-  }
-  for(let i=0;i<900;i++){
-    const x=135+(i*47%520),y=244+(i*83%130),h=2+(i%5)*1.1;
-    ctx.strokeStyle=i%4===0?'#e9ed9caa':i%3===0?'#2c744c88':'#5a984d99';
-    ctx.lineWidth=.65;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x-2,y-h*.5,x+(i%2?2:-2),y-h);ctx.stroke();
-  }
-  for(let i=0;i<85;i++){let x=150+(i*59%480),y=252+(i*37%100);ellipse(x,y,1.5,1.1,i%2?'#fff2b9aa':'#f4d9a488')}
-  ctx.restore();
-  // Cliff face: strata, pebbles and warm highlights.
-  ctx.save();ctx.beginPath();ctx.moveTo(133,292);[[178,329],[247,350],[330,365],[415,371],[495,367],[563,354],[619,337],[650,304],[634,342],[570,371],[492,389],[407,393],[321,385],[239,367],[172,343]].forEach(p=>ctx.lineTo(p[0],p[1]));ctx.closePath();ctx.clip();
-  for(let i=0;i<440;i++){let x=125+(i*41%545),y=326+(i*29%90),len=4+(i%15);line(x,y,x+len,y+(i%5-2)*.55,i%4===0?'#e5b09a99':i%3===0?'#744d4c88':'#d49a8066',.8+(i%3)*.35)}
-  for(let i=0;i<100;i++){let x=130+(i*67%530),y=335+(i*31%75);ellipse(x,y,1+(i%3),.8,'#5d464b88')}
-  ctx.restore();
-  // Rich, individually grained Dayak timber and layered thatched roof.
-  if(kind==='borneo'){
-    ctx.save();ctx.translate(384,284);
-    const wood=ctx.createLinearGradient(-60,-30,60,0);wood.addColorStop(0,'#815333');wood.addColorStop(.45,'#b78350');wood.addColorStop(1,'#70472f');
-    rect(-68,-35,136,29,wood);
-    for(let x=-65;x<=65;x+=5){line(x,-33,x,-7,x%2?'#e1b67b99':'#50331f88',.85);line(x+2,-32,x+2,-8,'#f0ce8a44',.6)}
-    for(let y=-31;y<-7;y+=4)line(-66,y,66,y,'#58392366',.7);
-    // Roof underlay and individual thatch strands
-    for(let i=0;i<230;i++){let x=-78+(i*19%156),y=-80+(i*13%47);line(x,y,x+4+(i%7),y+2+(i%3),'#e5bd7a99',.8);if(i%4===0)line(x,y+2,x+8,y+4,'#513a2c66',.7)}
-    line(-78,-35,0,-83,'#dfaa6a',3);line(0,-83,78,-35,'#dfaa6a',3);
-    for(let i=0;i<26;i++){let x=-76+i*6;line(x,-37,x+4,-32,'#f0c78b99',1.2)}
-    // carved facade panels and deep doorway
-    for(let x=-57;x<=57;x+=19){line(x,-31,x,-7,'#e4b77b',1.3);line(x+3,-30,x+3,-7,'#583923',.8)}
-    ctx.restore();
-  }
-  // Foliage: layered leaf clusters with veins, highlights and shadow pockets.
-  for(let i=0;i<24;i++){
-    const x=185+(i*43)%405,y=282+(i%5)*12,s=.72+(i%4)*.16;
-    ctx.save();ctx.translate(x,y);ctx.scale(s,s);
-    for(let j=0;j<7;j++){
-      const a=j*Math.PI*2/7,rx=Math.cos(a),ry=Math.sin(a);
-      const g=ctx.createRadialGradient(rx*4,ry*4,1,rx*9,ry*9,11);
-      g.addColorStop(0,'#9acb61');g.addColorStop(.55,'#4b9a4d');g.addColorStop(1,'#246e49');
-      ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(rx*8,ry*8,7,11,a,0,Math.PI*2);ctx.fill();
-      line(0,0,rx*13,ry*13,'#d1df83aa',.8);
-    }
-    ctx.restore();
-  }
-  // Bark texture and light on tree trunks.
-  for(let i=0;i<20;i++){let x=190+(i*47)%390,y=295+(i%4)*12;line(x,y-18,x-1,y,'#9a6743aa',1);line(x+2,y-17,x+2,y-2,'#513d2c99',.7)}
-  // Fine ripples and glints on surrounding water.
-  for(let i=0;i<160;i++){let x=(i*71+13)%768,y=394+(i*43%170),w=4+(i%9)*1.4;ctx.strokeStyle=i%3?'#fff6':'#76d8d0aa';ctx.lineWidth=.7+(i%3)*.25;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+w*.5,y-2,x+w,y);ctx.stroke()}
-  // Atmospheric film grain across the illustration, visible but restrained.
-  ctx.save();ctx.globalAlpha=.12;
-  for(let i=0;i<1800;i++){let x=(i*97)%768,y=(i*151)%576;ctx.fillStyle=i%2?'#fff':'#273c35';ctx.fillRect(x,y,.7,.7)}
-  ctx.restore();ctx.restore();
-}
-function drawScene(t){const d=data[sceneIndex];let elapsed=(t-sceneStart)/1000;if(manual&&elapsed>8)manual=false;let auto=elapsed>6.2&&!manual;if(auto){sceneIndex=(sceneIndex+1)%4;sceneStart=t;elapsed=0;manual=false;updateUI()}
-let phase=elapsed%6.2;let z=phase>2&&phase<4.6?1+Math.sin((phase-2)/2.6*Math.PI)*.42:1;zoom+=(z-zoom)*.045;
-ctx.setTransform(scale,0,0,scale,(canvas.width-W*scale)/2,(canvas.height-H*scale)/2);
-let grad=ctx.createLinearGradient(0,0,0,576);grad.addColorStop(0,d.bg[0]);grad.addColorStop(.62,d.bg[1]);grad.addColorStop(1,d.bg[2]);ctx.fillStyle=grad;ctx.fillRect(0,0,768,576);
-ctx.save();for(let i=0;i<14;i++){let x=(i*83+30)%850-20,y=60+(i*41)%180;cloud(x,y,.45+(i%4)*.12)}for(let i=0;i<22;i++)wave(i*41,310+(i%5)*31,.7);for(let i=0;i<8;i++){let x=(i*119+20)%768;mountain(x,305,100+(i%3)*20,75+(i%4)*14,'#fff2','#d9ffff55')}
-ctx.translate(384,295);ctx.scale(zoom,zoom);ctx.translate(-384,-295);
-islandBase();
-if(d.kind==='west'){mountain(290,280,115,125,'#477d78','#d9e6d0');mountain(367,278,100,88,'#71988a','#d7e3cf');bridge();gedung();house(218,298,.8);house(260,300,.65);tree(185,294,1.2);tree(540,296,1.25);tree(580,299,1);palm(500,302,.8);for(let i=0;i<8;i++)tree(290+i*33,320,.55);flag(162,285)}
-if(d.kind==='papua'){mountain(384,275,240,205,'#4b887d','#dce8d8');mountain(393,250,170,225,'#f3f5e9','#fff');mountain(265,290,120,105,'#386d69','#a7c5b3');papuaHouseCluster();tree(220,301,1.3);tree(560,300,1.25);person(475,294,1.1,'#d98c54');person(505,302,.8,'#e4b34c');flag(175,285)}
-if(d.kind==='borneo'){mountain(260,286,130,100,'#5a887c','#b7cfc1');mountain(475,280,160,130,'#477c71','#c8d7c8');for(let i=0;i<17;i++)tree(190+(i*47)%400,285+(i%4)*13,.8+(i%3)*.2,i%5===0);longhouse();person(300,308,1.2,'#9e3c32');person(515,300,1,'#a33e35');ellipse(480,345,14,7,'#9a5b36');ellipse(483,337,8,9,'#9a5b36');flag(170,285)}
-if(d.kind==='jakarta'){gedung();monas();rect(290,291,190,7,'#dfb45b');for(let i=0;i<4;i++){rect(300+i*45,267,35,23,'#d7a74e');rect(306+i*45,274,6,10,'#7c9b8a')}tree(220,300,1.3);palm(550,302,1.1);person(260,300,1.1,'#35a9a2');person(535,300,1.1,'#d64c52');person(465,303,.9,'#e5a63e');flag(170,285)}
-// small islets and foliage
-for(let i=0;i<6;i++){let x=70+i*120,y=365+(i%2)*18;ellipse(x,y,24,5,'#e3e8b5');tree(x-7,y-4,.35);tree(x+8,y-3,.3)}materialTextures(d.kind);
-ctx.restore();
-for(let i=0;i<5;i++){let x=(t*.018+i*157)%850-40,y=80+i*23;line(x,y,x+7,y-3,'#fff',1.1);line(x+7,y-3,x+14,y,'#fff',1.1)}
-requestAnimationFrame(drawScene)}
-function cardArt(kind,i){
-let c=document.createElement('canvas');c.width=360;c.height=260;let q=c.getContext('2d');
-let skies=['#61b8cc','#568bb5','#d5a071','#83b9a1'];let sky=q.createLinearGradient(0,0,0,260);sky.addColorStop(0,skies[i%4]);sky.addColorStop(1,'#d8e8d1');q.fillStyle=sky;q.fillRect(0,0,360,260);
-q.fillStyle='#f7e8c7';q.globalAlpha=.25;q.beginPath();q.arc(286,48,28,0,Math.PI*2);q.fill();q.globalAlpha=1;
-q.fillStyle='#496f60';q.beginPath();q.moveTo(0,172);q.lineTo(65,75);q.lineTo(125,164);q.lineTo(210,60);q.lineTo(360,178);q.lineTo(360,260);q.lineTo(0,260);q.fill();
-q.fillStyle='#83b56a';q.beginPath();q.moveTo(0,190);q.bezierCurveTo(90,145,170,220,250,174);q.bezierCurveTo(300,155,330,176,360,165);q.lineTo(360,260);q.lineTo(0,260);q.fill();
-if(kind==='borneo'){
-q.fillStyle='#644638';q.beginPath();q.moveTo(35,150);q.lineTo(180,67);q.lineTo(325,150);q.closePath();q.fill();
-let g=q.createLinearGradient(0,145,0,220);g.addColorStop(0,'#c18a50');g.addColorStop(1,'#805638');q.fillStyle=g;q.fillRect(58,147,244,67);
-for(let x=70;x<300;x+=22){q.strokeStyle='#e5bd82';q.lineWidth=4;q.beginPath();q.moveTo(x,151);q.lineTo(x,211);q.stroke();q.strokeStyle='#583d2b';q.lineWidth=2;q.beginPath();q.moveTo(x+5,152);q.lineTo(x+5,212);q.stroke()}
-q.fillStyle='#4c382e';q.fillRect(150,166,58,48);
-for(let n=0;n<220;n++){let x=(n*37)%360,y=145+(n*23%80);q.fillStyle=n%2?'#f4d69a55':'#513b2e44';q.fillRect(x,y,2,1)}
-}else if(kind==='papua'){
-q.fillStyle='#a97a4d';q.beginPath();q.moveTo(85,176);q.lineTo(180,73);q.lineTo(275,176);q.closePath();q.fill();q.fillStyle='#6c4935';q.fillRect(104,169,152,61);q.fillStyle='#e0bb7c';q.fillRect(128,184,7,36);q.fillRect(225,184,7,36);
-}else{
-q.fillStyle='#7a5942';q.fillRect(104,139,150,83);q.fillStyle='#eee5d0';q.fillRect(113,150,132,66);q.fillStyle='#59483b';q.beginPath();q.moveTo(91,145);q.lineTo(179,82);q.lineTo(267,145);q.closePath();q.fill();
-for(let x=124;x<244;x+=24){q.fillStyle='#8ba69b';q.fillRect(x,161,11,18)}
-}
-for(let n=0;n<180;n++){let x=(n*47)%360,y=180+(n*29%78);q.fillStyle=n%3?'#f0e69a44':'#356e4144';q.fillRect(x,y,1.5,1.5)}
-return c.toDataURL()
-}
-function updateUI(){let d=data[sceneIndex];document.getElementById('title').textContent=d.title;document.getElementById('number').textContent=d.num;document.getElementById('desc').textContent=d.desc;app.style.background='linear-gradient(180deg,'+d.bg[0]+','+d.bg[1]+','+d.bg[2]+')';let gal=document.getElementById('gallery');gal.innerHTML='';d.cards.forEach((name,i)=>{let el=document.createElement('article');el.className='card'+(i===1?' active':'');el.style.setProperty('--r',[-9,-4,4,9][i]+'deg');el.style.setProperty('--y',[12,5,7,15][i]+'px');let img=document.createElement('img');img.src=cardArt(d.kind,i);let b=document.createElement('b');b.textContent=name;let sm=document.createElement('small');sm.textContent='Discover Indonesia';let pin=document.createElement('i');pin.className='pin';el.append(pin,img,b,sm);el.onclick=()=>{gal.querySelectorAll('.card').forEach(x=>x.classList.remove('active'));el.classList.add('active');manual=true};gal.append(el)})}
-function go(n){sceneIndex=(n+4)%4;sceneStart=performance.now();manual=true;updateUI()}
-let wheel=0;addEventListener('wheel',e=>{if(Date.now()-wheel>900){go(sceneIndex+(e.deltaY>0?1:-1));wheel=Date.now()}},{passive:true});let sy=0;addEventListener('touchstart',e=>sy=e.touches[0].clientY,{passive:true});addEventListener('touchend',e=>{let dy=sy-e.changedTouches[0].clientY;if(Math.abs(dy)>55)go(sceneIndex+(dy>0?1:-1))},{passive:true});let down=0,sx=0;canvas.addEventListener('pointerdown',e=>{down=1;sx=e.clientX});canvas.addEventListener('pointerup',e=>{if(down&&Math.abs(e.clientX-sx)>55)go(sceneIndex+(e.clientX<sx?1:-1));down=0});updateUI();requestAnimationFrame(drawScene);
-</script></body></html>
+const v=document.getElementById('reference'),b=document.getElementById('sound');
+v.play().catch(()=>{});
+b.addEventListener('click',()=>{v.muted=!v.muted;b.textContent=v.muted?'Aktifkan suara':'Matikan suara';if(!v.paused)v.play().catch(()=>{})});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)v.play().catch(()=>{})});
+</script>
+</body>
+</html>
