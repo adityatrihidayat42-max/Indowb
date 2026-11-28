@@ -19,6 +19,7 @@
 <div class="controls"><button id="plus" aria-label="Perbesar">+</button><button id="minus" aria-label="Perkecil">−</button><button id="reset" aria-label="Reset kamera">↺</button></div>
 <div class="bottom" id="regions"><button class="region active" data-i="0"><b>01 · WEST JAVA</b><small>Emerald highlands</small></button><button class="region" data-i="1"><b>02 · PAPUA</b><small>Highland wilderness</small></button><button class="region" data-i="2"><b>03 · BORNEO</b><small>Ancient rainforest</small></button><button class="region" data-i="3"><b>04 · JAKARTA</b><small>Island metropolis</small></button></div>
 <div class="hint">DRAG TO ROTATE · SCROLL TO ZOOM<br>CLICK OBJECTS TO DISCOVER</div><div id="toast"></div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
 import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/controls/OrbitControls.js';
@@ -46,7 +47,7 @@ function buildIsland(kind){
  // layered hill forms
  for(let i=0;i<13;i++){let a=i*2.399,r=.5+(i%5)*.62,x=Math.cos(a)*r,z=Math.sin(a)*r;if(kind===1){x*=.8;z*=.8}let y=terrainHeight(x,z);let h=.45+(i%4)*.22;const hill=new THREE.Mesh(new THREE.ConeGeometry(.65+(i%3)*.18,h,7),i%3===0?darkGrass:grassMat);hill.position.set(x,y+h*.38,z);hill.scale.set(1,.75,1);hill.castShadow=true;hill.receiveShadow=true;root.add(hill)}
  function tree(x,z,scale=1){if(!islandShape(x,z))return;const y=terrainHeight(x,z);const g=new THREE.Group();const trunk=new THREE.Mesh(new THREE.CylinderGeometry(.045*scale,.08*scale,.55*scale,6),trunkMat);trunk.position.y=.27*scale;trunk.castShadow=true;g.add(trunk);for(let k=0;k<3;k++){let crown=new THREE.Mesh(new THREE.IcosahedronGeometry((.3-k*.035)*scale,1),leafMats[(k+Math.floor(x*3+z*2)+4)%4]);crown.position.set((k%2-.5)*.09*scale,(.55+k*.17)*scale,0);crown.scale.set(1,.9,1);crown.castShadow=true;g.add(crown)}g.position.set(x,y,z);root.add(g);clickable.push({mesh:g,label:'Pohon tropis',detail:'Kanopi hijau yang membentuk lanskap kepulauan Indonesia.'})}
- for(let i=0;i<kind===2?90:72;i++){let a=i*2.4,r=1.4+(i%11)*.31;tree(Math.cos(a)*r,Math.sin(a)*r,.65+(i%3)*.22)}
+ for(let i=0;i<(kind===2?90:72);i++){let a=i*2.4,r=1.4+(i%11)*.31;tree(Math.cos(a)*r,Math.sin(a)*r,.65+(i%3)*.22)}
  function house(x,z,scale=1,color='#d9b67d'){const y=terrainHeight(x,z);const g=new THREE.Group();let body=new THREE.Mesh(new THREE.BoxGeometry(.55*scale,.38*scale,.48*scale),mat(color));body.position.y=.25*scale;body.castShadow=true;g.add(body);let roof=new THREE.Mesh(new THREE.ConeGeometry(.48*scale,.42*scale,4),mat('#744b39'));roof.position.y=.62*scale;roof.rotation.y=Math.PI/4;roof.castShadow=true;g.add(roof);g.position.set(x,y,z);root.add(g);clickable.push({mesh:g,label:'Rumah tradisional',detail:'Permukiman dan arsitektur lokal menjadi bagian dari cerita setiap wilayah.'})}
  for(let i=0;i<8;i++){let a=i*2.4,r=1.65+(i%3)*.35;house(Math.cos(a)*r,Math.sin(a)*r,.8+(i%2)*.25,i%2?'#d5b17a':'#e6c995')}
  if(kind===0){for(let i=0;i<4;i++){let x=-1.7+i*.95,z=-.3+i*.45;const m=new THREE.Mesh(new THREE.ConeGeometry(.65,.9,7),darkGrass);m.position.set(x,terrainHeight(x,z)+.35,z);m.castShadow=true;root.add(m)}}
