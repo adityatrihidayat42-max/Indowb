@@ -35,6 +35,14 @@ function papuaHouseCluster(){house(370,291,1.05,'papua');house(435,300,.9,'papua
 function longhouse(){ctx.save();ctx.translate(384,284);rect(-68,-35,136,29,'#9b704b');poly([[-78,-35],[0,-83],[78,-35]],'#69463c');poly([[-70,-38],[0,-72],[70,-38]],'#a27446');for(let x=-59;x<=59;x+=19){line(x,-35,x,-2,'#77523b',3);line(x,-31,x,-13,'#e1bc81',1)}rect(-12,-32,24,23,'#57433a');ctx.restore()}
 function monas(){rect(390,198,14,66,'#eee6d2');rect(386,214,22,6,'#d8cdb7');poly([[388,198],[397,179],[406,198]],'#f3eee0');rect(394,170,7,11,'#d9a84d')}
 function flag(x,y){line(x,y,x,y-48,'#eee',2);poly([[x,y-48],[x+23,y-42],[x,y-36]],'#e83943');poly([[x,y-36],[x+23,y-30],[x,y-24]],'#fff')}
+function materialTextures(kind){
+ctx.save();
+ctx.save();ctx.beginPath();ctx.moveTo(133,292);[[175,263],[243,247],[320,238],[393,242],[474,232],[555,250],[627,280],[650,304],[619,337],[563,354],[495,367],[415,371],[330,365],[247,350],[178,329]].forEach(p=>ctx.lineTo(p[0],p[1]));ctx.closePath();ctx.clip();
+for(let i=0;i<620;i++){let x=140+(i*67%505),y=244+(i*97%126),r=.7+(i%4)*.35;ctx.strokeStyle=i%5===0?'#e0e99a88':i%3===0?'#4c985477':'#f0e7a044';ctx.lineWidth=.65;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x-2,y-3,x+(i%2?2:-2),y-5-r);ctx.stroke()}ctx.restore();
+ctx.save();ctx.beginPath();ctx.moveTo(133,292);[[178,329],[247,350],[330,365],[415,371],[495,367],[563,354],[619,337],[650,304],[634,342],[570,371],[492,389],[407,393],[321,385],[239,367],[172,343]].forEach(p=>ctx.lineTo(p[0],p[1]));ctx.closePath();ctx.clip();for(let i=0;i<190;i++){let x=130+(i*53%530),y=330+(i*31%76);line(x,y,x+7+(i%8),y+(i%3-1),i%3?'#e4b09a55':'#6e494c44',.8)}ctx.restore();
+if(kind==='borneo'){ctx.save();ctx.translate(384,284);for(let x=-64;x<=64;x+=8){line(x,-32,x,-7,'#e3b77b88',.8);line(x+2,-31,x+2,-9,'#68442f66',.55)}for(let y=-29;y<-8;y+=5)line(-65,y,65,y,'#583b2d55',.65);for(let i=0;i<90;i++){let x=-75+(i*29%150),y=-81+(i*17%43);line(x,y,x+9,y+((i%3)-1)*2,'#e0b77d66',.8)}line(-72,-37,0,-81,'#d19a61',2);line(0,-81,72,-37,'#d19a61',2);for(let i=0;i<18;i++){let x=-70+i*8;line(x,-38,x+4,-34,'#e0ad70aa',1)}ctx.restore()}
+if(kind==='borneo'){for(let i=0;i<17;i++){let x=190+(i*47)%400,y=285+(i%4)*13,s=.8+(i%3)*.2;ctx.save();ctx.translate(x,y);ctx.scale(s,s);for(let j=0;j<5;j++){let a=j*1.256;ctx.strokeStyle=j%2?'#c2d96b99':'#1c744b88';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(0,-29);ctx.quadraticCurveTo(Math.cos(a)*8,-37,Math.cos(a)*13,-28+Math.sin(a)*7);ctx.stroke()}ctx.restore()}}
+for(let i=0;i<55;i++){let x=(i*71+13)%760,y=390+(i*43%165);ctx.strokeStyle=i%2?'#fff8':'#8fe8dc88';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+5,y-2,x+12,y);ctx.stroke()}ctx.restore()}
 function drawScene(t){const d=data[sceneIndex];let elapsed=(t-sceneStart)/1000;if(manual&&elapsed>8)manual=false;let auto=elapsed>6.2&&!manual;if(auto){sceneIndex=(sceneIndex+1)%4;sceneStart=t;elapsed=0;manual=false;updateUI()}
 let phase=elapsed%6.2;let z=phase>2&&phase<4.6?1+Math.sin((phase-2)/2.6*Math.PI)*1.15:1;zoom+=(z-zoom)*.045;
 ctx.setTransform(scale,0,0,scale,(canvas.width-W*scale)/2,(canvas.height-H*scale)/2);
@@ -47,7 +55,7 @@ if(d.kind==='papua'){mountain(384,275,240,205,'#4b887d','#dce8d8');mountain(393,
 if(d.kind==='borneo'){mountain(260,286,130,100,'#5a887c','#b7cfc1');mountain(475,280,160,130,'#477c71','#c8d7c8');for(let i=0;i<17;i++)tree(190+(i*47)%400,285+(i%4)*13,.8+(i%3)*.2,i%5===0);longhouse();person(300,308,1.2,'#9e3c32');person(515,300,1,'#a33e35');ellipse(480,345,14,7,'#9a5b36');ellipse(483,337,8,9,'#9a5b36');flag(170,285)}
 if(d.kind==='jakarta'){gedung();monas();rect(290,291,190,7,'#dfb45b');for(let i=0;i<4;i++){rect(300+i*45,267,35,23,'#d7a74e');rect(306+i*45,274,6,10,'#7c9b8a')}tree(220,300,1.3);palm(550,302,1.1);person(260,300,1.1,'#35a9a2');person(535,300,1.1,'#d64c52');person(465,303,.9,'#e5a63e');flag(170,285)}
 // small islets and foliage
-for(let i=0;i<6;i++){let x=70+i*120,y=365+(i%2)*18;ellipse(x,y,24,5,'#e3e8b5');tree(x-7,y-4,.35);tree(x+8,y-3,.3)}
+for(let i=0;i<6;i++){let x=70+i*120,y=365+(i%2)*18;ellipse(x,y,24,5,'#e3e8b5');tree(x-7,y-4,.35);tree(x+8,y-3,.3)}materialTextures(d.kind);
 ctx.restore();
 for(let i=0;i<5;i++){let x=(t*.018+i*157)%850-40,y=80+i*23;line(x,y,x+7,y-3,'#fff',1.1);line(x+7,y-3,x+14,y,'#fff',1.1)}
 requestAnimationFrame(drawScene)}
