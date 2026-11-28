@@ -44,7 +44,7 @@ if(kind==='borneo'){ctx.save();ctx.translate(384,284);for(let x=-64;x<=64;x+=8){
 if(kind==='borneo'){for(let i=0;i<17;i++){let x=190+(i*47)%400,y=285+(i%4)*13,s=.8+(i%3)*.2;ctx.save();ctx.translate(x,y);ctx.scale(s,s);for(let j=0;j<5;j++){let a=j*1.256;ctx.strokeStyle=j%2?'#c2d96b99':'#1c744b88';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(0,-29);ctx.quadraticCurveTo(Math.cos(a)*8,-37,Math.cos(a)*13,-28+Math.sin(a)*7);ctx.stroke()}ctx.restore()}}
 for(let i=0;i<55;i++){let x=(i*71+13)%760,y=390+(i*43%165);ctx.strokeStyle=i%2?'#fff8':'#8fe8dc88';ctx.lineWidth=.8;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x+5,y-2,x+12,y);ctx.stroke()}ctx.restore()}
 function drawScene(t){const d=data[sceneIndex];let elapsed=(t-sceneStart)/1000;if(manual&&elapsed>8)manual=false;let auto=elapsed>6.2&&!manual;if(auto){sceneIndex=(sceneIndex+1)%4;sceneStart=t;elapsed=0;manual=false;updateUI()}
-let phase=elapsed%6.2;let z=phase>2&&phase<4.6?1+Math.sin((phase-2)/2.6*Math.PI)*1.15:1;zoom+=(z-zoom)*.045;
+let phase=elapsed%6.2;let z=phase>2&&phase<4.6?1+Math.sin((phase-2)/2.6*Math.PI)*.42:1;zoom+=(z-zoom)*.045;
 ctx.setTransform(scale,0,0,scale,(canvas.width-W*scale)/2,(canvas.height-H*scale)/2);
 let grad=ctx.createLinearGradient(0,0,0,576);grad.addColorStop(0,d.bg[0]);grad.addColorStop(.62,d.bg[1]);grad.addColorStop(1,d.bg[2]);ctx.fillStyle=grad;ctx.fillRect(0,0,768,576);
 ctx.save();for(let i=0;i<14;i++){let x=(i*83+30)%850-20,y=60+(i*41)%180;cloud(x,y,.45+(i%4)*.12)}for(let i=0;i<22;i++)wave(i*41,310+(i%5)*31,.7);for(let i=0;i<8;i++){let x=(i*119+20)%768;mountain(x,305,100+(i%3)*20,75+(i%4)*14,'#fff2','#d9ffff55')}
