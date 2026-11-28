@@ -63,6 +63,18 @@ html,body,#world{width:100%;height:100%;height:100dvh;min-height:100%;overflow:h
  .controls{bottom:108px}
 }
 
+
+/* Compact navigation on narrow Android screens */
+@media (max-width:720px){
+  .topbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:12px;align-items:center}
+  .brand{font-size:clamp(8px,1.5vw,10px);letter-spacing:1.1px}
+  .nav{justify-content:flex-end;gap:clamp(8px,1.8vw,13px);overflow:hidden}
+  .nav span:nth-child(n+3){display:none}
+  .menu{font-size:17px;line-height:1}
+}
+@media (max-width:390px){
+  .nav span:nth-child(n+2){display:none}
+}
 </style></head>
 <body><main id="world"><canvas id="scene"></canvas><div class="wash"></div>
 <header class="topbar"><div class="brand"><i class="flag"></i> INDONESIA</div><nav class="nav"><span>DISCOVER</span><span>DESTINATIONS</span><span>ABOUT</span><span>JOURNAL</span></nav><div class="menu">☰</div></header>
