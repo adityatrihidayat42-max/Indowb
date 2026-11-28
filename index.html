@@ -1,130 +1,73 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover"><meta name="theme-color" content="#16a9b5"><title>INDONESIA — Explore the Archipelago</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#20aeb8"><title>INDONESIA — Explore the Archipelago</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--sky:#20b7c4;--sky2:#63d8c4;--ink:#fff;--sceneHue:0deg}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;font-family:"DM Sans",Arial,sans-serif;background:#17aab8;color:#fff}button{font:inherit;color:inherit}#world{position:fixed;inset:0;background:linear-gradient(180deg,var(--sky),var(--sky2));transition:background 1.5s;overflow:hidden}#scene{position:absolute;inset:0;width:100%;height:100%;display:block}.wash{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,88,170,.12),transparent 60%,rgba(0,220,190,.2));pointer-events:none}.topbar{position:absolute;z-index:5;top:22px;left:4.2%;right:4.2%;display:flex;align-items:center;justify-content:space-between;font-size:9px;letter-spacing:1.5px;font-weight:700}.brand{display:flex;align-items:center;gap:7px}.flag{width:14px;height:9px;border-radius:2px;background:linear-gradient(#f13d49 50%,#fff 50%);box-shadow:0 0 8px #ffffff55}.nav{display:flex;gap:25px;opacity:.78}.nav span{cursor:pointer}.menu{font-size:18px;cursor:pointer}.hero{position:absolute;z-index:3;left:4.2%;top:12.5%;pointer-events:none}.hero h1{font-size:clamp(35px,5.1vw,68px);line-height:.92;letter-spacing:-2.8px;margin:0;font-weight:900;text-transform:uppercase;text-shadow:0 2px 20px #126b6d22}.number{font-size:clamp(42px,6vw,78px);font-weight:300;line-height:1;color:#ffffff28;letter-spacing:-4px;margin-top:2px}.intro{position:absolute;z-index:3;right:9%;top:16%;width:185px;font-size:8px;line-height:1.7;letter-spacing:.3px;color:#ffffffd9}.dots{display:flex;gap:8px;margin-top:10px}.dots i{width:7px;height:7px;border:1px solid white;border-radius:50%;display:block}.dots i:first-child{background:white}.cards{position:absolute;z-index:6;bottom:-10px;left:50%;transform:translateX(-50%);width:min(650px,94vw);height:145px;display:flex;justify-content:center;align-items:flex-end;gap:8px;perspective:900px;pointer-events:auto}.card{width:105px;height:120px;flex:none;background:#fff;color:#333;padding:5px 5px 7px;box-shadow:0 8px 25px #164b4b55;transform:rotate(var(--r)) translateY(var(--y));transition:transform .55s,width .5s;cursor:pointer}.card:nth-child(2n){--y:10px}.card:nth-child(2n+1){--y:0px}.card.active{width:116px;height:130px;transform:rotate(0) translateY(-6px);z-index:2}.photo{height:79px;position:relative;overflow:hidden;background:linear-gradient(145deg,var(--c1),var(--c2))}.photo:before{content:"";position:absolute;width:80px;height:55px;background:#ffffff66;border-radius:50%;left:10px;top:30px;filter:blur(1px)}.photo:after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;background:linear-gradient(155deg,transparent 40%,#356d4e 41%)}.photo b{position:absolute;z-index:1;left:8px;bottom:6px;font-size:24px;text-shadow:0 2px 5px #0005}.card strong{display:block;font-size:8px;margin-top:5px}.card small{font-size:6px;color:#777}.controls{position:absolute;z-index:7;right:4.5%;bottom:26px;display:flex;gap:8px}.controls button{width:34px;height:34px;border:1px solid #ffffff88;border-radius:50%;background:#ffffff18;backdrop-filter:blur(8px);font-size:15px;cursor:pointer}.progress{position:absolute;z-index:4;left:4.2%;bottom:34px;font-size:8px;letter-spacing:2px}.progress span{opacity:.55}.hint{position:absolute;z-index:4;right:4.5%;top:52%;font-size:8px;letter-spacing:1px;writing-mode:vertical-rl;opacity:.7}.mobile-note{display:none}
-@media(max-width:650px){.topbar{top:15px}.nav{gap:10px;font-size:7px}.hero{top:14%;left:5%}.hero h1{font-size:43px;letter-spacing:-2px}.number{font-size:54px}.intro{top:28%;right:5%;width:112px;font-size:7px}.cards{height:116px;gap:5px;width:100%;bottom:-7px}.card{width:77px;height:99px;padding:4px}.card.active{width:86px;height:108px}.photo{height:62px}.card strong{font-size:7px}.card small{font-size:5px}.controls{bottom:125px;right:5%}.progress{bottom:126px}.hint{display:none}}
-@media(max-height:500px){.hero{top:13%}.hero h1{font-size:34px}.cards{height:105px}.card{height:88px}.photo{height:52px}.card.active{height:96px}.intro{top:16%}}
-
-/* Responsive correction: mobile/tablet layout */
-html,body,#world{width:100%;height:100%;height:100dvh;min-height:100%;overflow:hidden}
-#world{position:fixed;inset:0}
-.topbar{top:max(18px,env(safe-area-inset-top));left:5%;right:5%;gap:12px;min-width:0}
-.brand{white-space:nowrap;flex:none}
-.nav{min-width:0;gap:clamp(9px,2.5vw,25px);justify-content:flex-end;white-space:nowrap}
-.menu{flex:none}
-.cards{bottom:max(12px,env(safe-area-inset-bottom));height:clamp(112px,17vh,158px);width:min(680px,96vw);gap:clamp(5px,1.2vw,10px)}
-.card{width:clamp(76px,15vw,122px);height:clamp(96px,14vh,132px);padding:5px 5px 7px}
-.card.active{width:clamp(88px,17vw,136px);height:clamp(108px,15vh,142px)}
-.photo{height:clamp(58px,8vh,86px)}
-.card strong{font-size:clamp(8px,1.25vw,11px)}
-.card small{font-size:clamp(6px,.9vw,8px)}
-.progress{bottom:clamp(142px,19vh,178px);left:5%;font-size:clamp(8px,1.2vw,10px)}
-.controls{bottom:clamp(132px,18vh,168px);right:5%;gap:10px}
-.controls button{width:clamp(38px,6vw,48px);height:clamp(38px,6vw,48px)}
-.intro{max-width:220px}
-@media(max-width:800px){
- .topbar{top:max(16px,env(safe-area-inset-top));left:4.5%;right:4.5%;font-size:clamp(8px,1.6vw,11px);letter-spacing:1.2px}
- .nav{gap:clamp(7px,2vw,14px);font-size:clamp(7px,1.35vw,9px);letter-spacing:1.1px}
- .hero{top:14.5%;left:5%}
- .hero h1{font-size:clamp(38px,8vw,58px);letter-spacing:-2.4px}
- .number{font-size:clamp(50px,10vw,72px)}
- .intro{top:29%;right:6%;width:min(34vw,205px);font-size:clamp(8px,1.5vw,11px);line-height:1.75}
- .cards{width:100%;padding:0 3vw;justify-content:center;gap:clamp(5px,1.5vw,11px)}
- .card{width:clamp(76px,19vw,125px);height:clamp(100px,15vh,138px)}
- .card.active{width:clamp(88px,21vw,140px);height:clamp(112px,16vh,148px)}
- .photo{height:clamp(62px,9vh,90px)}
- .progress{bottom:clamp(148px,19vh,180px)}
- .controls{bottom:clamp(138px,18vh,170px)}
-}
-@media(max-width:520px){
- .nav span:nth-child(n+3){display:none}
- .topbar{gap:8px}
- .hero{top:15%}
- .intro{top:30%;width:34vw}
- .cards{gap:4px;padding:0 2vw}
- .card{width:21vw;height:100px}
- .card.active{width:23vw;height:110px}
- .photo{height:62px}
- .card strong{font-size:7px}
- .card small{font-size:5px}
- .progress{bottom:130px;font-size:7px;letter-spacing:1.5px}
- .controls{bottom:122px}
- .controls button{width:36px;height:36px}
-}
-@media(max-height:650px){
- .hero{top:13%}
- .intro{top:24%}
- .cards{height:110px}
- .card{height:90px}
- .card.active{height:100px}
- .photo{height:52px}
- .progress{bottom:116px}
- .controls{bottom:108px}
-}
-
-
-/* Compact navigation on narrow Android screens */
-@media (max-width:720px){
-  .topbar{display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:12px;align-items:center}
-  .brand{font-size:clamp(8px,1.5vw,10px);letter-spacing:1.1px}
-  .nav{justify-content:flex-end;gap:clamp(8px,1.8vw,13px);overflow:hidden}
-  .nav span:nth-child(n+3){display:none}
-  .menu{font-size:17px;line-height:1}
-}
-@media (max-width:390px){
-  .nav span:nth-child(n+2){display:none}
-}
-
-/* Reference-led composition and photographic postcard treatment */
-#world{background:linear-gradient(180deg,var(--sky) 0%,var(--sky2) 100%)}
-#scene{z-index:1}
-.wash{z-index:2;background:linear-gradient(180deg,rgba(0,0,0,.02),transparent 48%,rgba(255,220,190,.14));}
-.topbar{z-index:8;top:4.2%;font-size:clamp(8px,1.15vw,11px);letter-spacing:1.8px}
-.hero{z-index:6;top:13.5%;left:4.2%}
-.hero h1{font-size:clamp(36px,5.4vw,70px);letter-spacing:-2.1px}
-.number{font-size:clamp(48px,6.5vw,84px);font-weight:200}
-.intro{z-index:6;top:17%;right:9%;width:190px;font-size:clamp(8px,1.1vw,11px);line-height:1.8}
-.cards{z-index:9;bottom:-9px;height:clamp(132px,22vh,178px);width:min(650px,96vw);gap:8px;align-items:flex-end}
-.card{width:clamp(78px,12vw,116px);height:clamp(112px,17vh,145px);padding:6px 6px 8px;border:1px solid #eee;box-shadow:0 9px 22px #243b3b45}
-.card.active{width:clamp(92px,14vw,130px);height:clamp(124px,19vh,158px)}
-.photo{height:72%;background:linear-gradient(165deg,var(--c1) 0%,var(--c2) 63%,#b8d9bc 64%,#3c7956 65%,#286345 100%);border:1px solid #eee}
-.photo:before{width:32px;height:13px;left:10px;top:12px;background:#fff9;border-radius:50%;filter:blur(3px)}
-.photo:after{height:48%;background:linear-gradient(145deg,transparent 30%,#75aa69 31%,#39734f 70%)}
-.photo b{font-size:clamp(19px,3vw,30px);left:8px;bottom:4px;text-shadow:0 2px 5px #0007}
-.card strong{font-size:clamp(7px,1vw,10px);margin-top:5px}
-.card small{font-size:clamp(5px,.75vw,7px)}
-.progress{z-index:7;bottom:clamp(145px,21vh,185px);font-size:clamp(8px,1.1vw,10px)}
-.controls{z-index:8;bottom:clamp(138px,20vh,180px)}
-@media(max-width:650px){
- .topbar{top:max(18px,env(safe-area-inset-top));left:4.5%;right:4.5%;display:flex;gap:7px}
- .brand{font-size:9px;letter-spacing:1px}
- .nav{gap:8px;font-size:7px;letter-spacing:.8px}
- .nav span:nth-child(n+3){display:none}
- .hero{top:16%}
- .hero h1{font-size:clamp(37px,10vw,54px)}
- .number{font-size:58px}
- .intro{top:34%;right:6%;width:36%;font-size:8px}
- .cards{bottom:max(4px,env(safe-area-inset-bottom));height:132px;gap:4px;padding:0 2vw}
- .card{width:22vw;height:106px;padding:4px}
- .card.active{width:24vw;height:116px}
- .photo{height:68%}
- .card strong{font-size:7px}
- .card small{font-size:5px}
- .progress{bottom:128px;left:4.5%;font-size:7px;letter-spacing:1.3px}
- .controls{bottom:119px;right:4.5%;gap:7px}
- .controls button{width:36px;height:36px}
-}
-</style></head>
-<body><main id="world"><canvas id="scene"></canvas><div class="wash"></div>
-<header class="topbar"><div class="brand"><i class="flag"></i> INDONESIA</div><nav class="nav"><span>DISCOVER</span><span>DESTINATIONS</span><span>ABOUT</span><span>JOURNAL</span></nav><div class="menu">☰</div></header>
+:root{--top:#19a9bd;--bottom:#6ed9bb;--accent:#f2a17c}*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden}body{font-family:"DM Sans",Arial,sans-serif;color:#fff;background:#22b5bd}button{font:inherit;color:inherit}#app{position:relative;width:100%;height:100dvh;min-height:540px;overflow:hidden;background:linear-gradient(180deg,var(--top),var(--bottom));transition:background 1.1s}
+#sky{position:absolute;inset:0;background:linear-gradient(180deg,var(--top),var(--bottom));transition:background 1.2s}
+header{position:absolute;z-index:10;top:4.1%;left:4.1%;right:4.1%;display:flex;align-items:center;justify-content:space-between;font-size:9px;letter-spacing:1.25px;font-weight:700}
+.brand{display:flex;align-items:center;gap:7px;white-space:nowrap}.flag{width:14px;height:9px;background:linear-gradient(#ed3547 50%,white 50%);border-radius:1px;box-shadow:0 1px 4px #0002}.nav{display:flex;gap:25px;font-size:8px;opacity:.9}.nav a{color:white;text-decoration:none}.menu{font-size:17px;line-height:1;cursor:pointer}
+#scene{position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:visible}.scene-camera{transform-origin:50% 53%;transition:transform 1.45s cubic-bezier(.2,.72,.18,1)}.island{filter:drop-shadow(0 12px 12px #17545a35)}.waterline{fill:none;stroke:#e1ffff;stroke-width:2;opacity:.24}.cloud{fill:#fff;opacity:.9;filter:drop-shadow(0 2px 2px #fff4)}
+.hero{position:absolute;z-index:5;left:4.2%;top:13%;pointer-events:none}.hero h1{font-size:clamp(38px,5.2vw,70px);line-height:.94;letter-spacing:-2.8px;margin:0;font-weight:900}.number{font-size:clamp(52px,6.6vw,86px);line-height:1;font-weight:200;letter-spacing:-4px;color:#ffffff35;margin-top:2px}
+.copy{position:absolute;z-index:5;right:9%;top:16%;width:185px;font-size:8px;line-height:1.75;letter-spacing:.25px;color:#ffffffd9}.arrows{display:flex;gap:8px;margin-top:10px}.arrows button{width:21px;height:21px;border:1px solid #ffffffa8;border-radius:50%;background:#ffffff16;font-size:12px;cursor:pointer;display:grid;place-items:center}.arrows button:last-child{background:#fff;color:#248b9b}
+.gallery{position:absolute;z-index:8;left:50%;bottom:-9px;transform:translateX(-50%);width:min(650px,96vw);height:clamp(130px,23vh,180px);display:flex;align-items:flex-end;justify-content:center;gap:9px;perspective:900px}
+.postcard{position:relative;flex:0 1 116px;width:116px;height:clamp(110px,17vh,143px);background:#fff;padding:5px 5px 8px;color:#252525;box-shadow:0 8px 22px #16434b55;transform:rotate(var(--tilt)) translateY(var(--lift));transition:transform .45s,width .45s,height .45s;cursor:pointer;min-width:0}
+.postcard:nth-child(2){--tilt:-5deg;--lift:6px}.postcard:nth-child(3){--tilt:4deg;--lift:2px}.postcard:nth-child(4){--tilt:9deg;--lift:9px}.postcard:nth-child(1){--tilt:-10deg;--lift:12px}
+.postcard.selected{transform:rotate(-1deg) translateY(-7px);z-index:2}.thumb{height:72%;overflow:hidden;position:relative;background:linear-gradient(150deg,var(--c1),var(--c2));border:1px solid #eee}.thumb svg{width:100%;height:100%;display:block}.postcard strong{display:block;font-size:8px;line-height:1.1;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.postcard small{display:block;font-size:6px;color:#777;line-height:1.2;margin-top:2px}.pin{position:absolute;z-index:2;top:-7px;left:calc(50% - 7px);width:14px;height:14px;border-radius:50%;background:#f5a27e;color:#fff;font-size:7px;font-weight:800;display:grid;place-items:center;border:1px solid #fff}
+.counter{position:absolute;z-index:6;left:4.2%;bottom:clamp(145px,21vh,185px);font-size:8px;letter-spacing:1.7px}.counter span{opacity:.58}.scrollhint{position:absolute;z-index:5;right:4.2%;top:52%;writing-mode:vertical-rl;font-size:7px;letter-spacing:1.5px;opacity:.7}
+#app[data-place="1"]{--top:#3154c9;--bottom:#68d9d4}#app[data-place="2"]{--top:#d33e91;--bottom:#f3a28b}#app[data-place="3"]{--top:#b72da0;--bottom:#f3a08e}
+@media(max-width:650px){#app{min-height:500px}header{top:max(17px,env(safe-area-inset-top));left:4.5%;right:4.5%;gap:8px}.nav{gap:10px;font-size:7px}.nav a:nth-child(n+3){display:none}.hero{top:16%;left:5%}.hero h1{font-size:clamp(38px,10vw,54px);letter-spacing:-2px}.number{font-size:59px}.copy{top:32%;right:5%;width:34%;font-size:7px}.gallery{width:100%;height:132px;gap:4px;padding:0 2vw;bottom:max(3px,env(safe-area-inset-bottom))}.postcard{flex-basis:22vw;width:22vw;height:104px;padding:4px}.postcard.selected{height:114px;flex-basis:24vw}.postcard strong{font-size:7px}.postcard small{font-size:5px}.counter{bottom:128px;left:4.5%;font-size:7px}.scrollhint{display:none}}
+@media(max-width:380px){.nav a:nth-child(n+2){display:none}.copy{width:36%;top:31%}.gallery{gap:3px}.postcard{flex-basis:23vw;width:23vw}.postcard.selected{flex-basis:24vw}}
+@media(max-height:600px){#app{min-height:0}.hero{top:13%}.copy{top:18%}.gallery{height:110px}.postcard{height:90px}.counter{bottom:112px}}
+</style></head><body><main id="app" data-place="0"><div id="sky"></div>
+<svg id="scene" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-label="Illustrated Indonesian island landscape">
+<defs>
+ <linearGradient id="sea" x2="0" y2="1"><stop stop-color="#50d4cf"/><stop offset="1" stop-color="#74dfc0"/></linearGradient>
+ <linearGradient id="land" x2="0" y2="1"><stop stop-color="#a8d879"/><stop offset="1" stop-color="#5b9e61"/></linearGradient>
+ <linearGradient id="cliff" x2="0" y2="1"><stop stop-color="#b77c79"/><stop offset="1" stop-color="#805e65"/></linearGradient>
+ <linearGradient id="mount" x2=".8" y2="1"><stop stop-color="#729d8c"/><stop offset=".5" stop-color="#3d756b"/><stop offset="1" stop-color="#285a58"/></linearGradient>
+ <linearGradient id="snow" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#d9e9e6"/></linearGradient>
+ <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+</defs>
+<rect width="1440" height="900" fill="url(#sea)"/>
+<g id="clouds"></g><g id="camera" class="scene-camera">
+<g id="far-islands"></g><g id="main-island" class="island"></g><g id="foreground"></g>
+</g>
+<g id="birds" fill="none" stroke="#fff" stroke-width="2" opacity=".75"><path d="M1080 240q13 -13 25 0q12 -13 25 0M1140 280q9 -9 18 0q9 -9 18 0"/></g>
+</svg>
 <section class="hero"><h1 id="title">WEST JAVA</h1><div class="number" id="number">01</div></section>
-<aside class="intro" id="intro">Discover the remarkable beauty of Indonesia, where nature, culture and stories come together across the archipelago.<div class="dots"><i></i><i></i></div></aside>
-<div class="progress"><b id="count">01</b> <span>/ 04 &nbsp; — &nbsp; SCROLL TO EXPLORE</span></div><div class="hint">DRAG TO EXPLORE&nbsp; ↕</div>
-<section class="cards" id="cards"></section><div class="controls"><button id="prev" aria-label="Previous">‹</button><button id="next" aria-label="Next">›</button></div>
-</main><script type="module" src="./atlas-3d.js"></script><script>
-const places=[{name:"WEST JAVA",sub:"Land of volcanoes and timeless heritage.",cards:[["Tangkuban Perahu","Volcanic highlands","🌋","#86c6a1","#e6d39b"],["Gedung Sate","Colonial landmark","🏛️","#e4bd80","#76b6a5"],["Tea Highlands","Rolling green hills","🍃","#76b99c","#c8dfaa"],["Coastal Life","A quiet island escape","🏝️","#55c7cf","#f4d29a"]],bg:["#159cac","#70d7c1"]},{name:"PAPUA",sub:"A wild frontier of towering peaks and living traditions.",cards:[["Baliem Valley","Highland villages","🏡","#a4c96c","#e8d39b"],["Bird of Paradise","A rare island wonder","🦜","#62bca0","#d5e59a"],["Lake Sentani","Blue water and green hills","🛶","#58b7d0","#8bcf9b"],["Highland Trail","Into the mountain mist","🏔️","#80b8a5","#d8e8bd"]],bg:["#3159d5","#64d9db"]},{name:"BORNEO",sub:"Ancient rainforests, rivers and remarkable wildlife.",cards:[["Longhouse","Life along the river","🛖","#a58b68","#7cbd78"],["Orangutan","A forest guardian","🦧","#b8a071","#7dbb72"],["Rainforest","A world beneath the canopy","🌳","#368d6c","#b2c97c"],["River Journey","Through the green heart","🛶","#5aaf99","#c5d68c"]],bg:["#c63d9d","#f5ad80"]},{name:"JAKARTA",sub:"A vibrant capital where history meets tomorrow.",cards:[["Monas","The national monument","🗼","#f4ba6d","#e6a0b7"],["Kota Tua","Stories from the old town","🏛️","#d6b17a","#b6c7a0"],["City Life","The rhythm of the capital","🏙️","#b18acb","#efb1a0"],["Heritage","A city of many stories","🇮🇩","#ed8e86","#f3d18b"]],bg:["#b82fa4","#f6a18c"]}];
-let active=0;const cards=document.querySelector('#cards');
-function render(){const p=places[active];document.querySelector('#title').textContent=p.name;document.querySelector('#number').textContent=String(active+1).padStart(2,'0');document.querySelector('#count').textContent=String(active+1).padStart(2,'0');document.querySelector('#intro').firstChild.textContent=p.sub;document.documentElement.style.setProperty('--sky',p.bg[0]);document.documentElement.style.setProperty('--sky2',p.bg[1]);cards.innerHTML=p.cards.map((c,i)=>`<article class="card ${i===1?'active':''}" style="--r:${[-8,-3,4,9][i]}deg;--c1:${c[3]};--c2:${c[4]}" data-i="${i}"><div class="photo"><b>${c[2]}</b></div><strong>${c[0]}</strong><small>${c[1]}</small></article>`).join('');cards.querySelectorAll('.card').forEach(el=>el.onclick=()=>{cards.querySelectorAll('.card').forEach(x=>x.classList.remove('active'));el.classList.add('active');window.dispatchEvent(new CustomEvent('focus-landmark',{detail:+el.dataset.i}))});window.dispatchEvent(new CustomEvent('destination-change',{detail:active}));}
-function go(n){active=(n+places.length)%places.length;render()}document.querySelector('#next').onclick=()=>go(active+1);document.querySelector('#prev').onclick=()=>go(active-1);let wheelLock=false;window.addEventListener('wheel',e=>{if(wheelLock)return;wheelLock=true;go(active+(e.deltaY>0?1:-1));setTimeout(()=>wheelLock=false,1100)},{passive:true});let sy=0;window.addEventListener('touchstart',e=>sy=e.touches[0].clientY,{passive:true});window.addEventListener('touchend',e=>{let d=sy-e.changedTouches[0].clientY;if(Math.abs(d)>65)go(active+(d>0?1:-1))},{passive:true});render();
+<aside class="copy"><span id="description">Volcanic highlands, coastal villages and a rich cultural heritage come together in West Java.</span><div class="arrows"><button id="prev" aria-label="Previous destination">‹</button><button id="next" aria-label="Next destination">›</button></div></aside>
+<div class="counter"><b id="count">01</b> <span>/ 04 &nbsp; — &nbsp; SCROLL TO EXPLORE</span></div><div class="scrollhint">DRAG TO EXPLORE &nbsp; ↕</div><section class="gallery" id="gallery"></section>
+</main>
+<script>
+const $=s=>document.querySelector(s), NS="http://www.w3.org/2000/svg";
+const S=(tag,attrs={},parent)=>{const e=document.createElementNS(NS,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(parent)parent.append(e);return e};
+const E=(p,tag,a)=>S(tag,a,p);
+const el=(tag,attrs={},parent)=>{const e=document.createElement(tag);Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));parent.append(e);return e};
+const path=(p,d,fill,extra={})=>E(p,"path",{d,fill,...extra});
+function cloud(x,y,s=1){let g=E($("#clouds"),"g",{transform:`translate(${x} ${y}) scale(${s})`,class:"cloud"});E(g,"ellipse",{cx:0,cy:10,rx:42,ry:12});E(g,"circle",{cx:-20,cy:4,r:17});E(g,"circle",{cx:0,cy:-4,r:23});E(g,"circle",{cx:23,cy:5,r:17})}
+[[230,245,.7],[570,210,1],[1000,260,.8],[1260,190,.65],[130,470,.8],[1100,530,.75]].forEach(a=>cloud(...a));
+function tree(p,x,y,s=1,palm=false){let g=E(p,"g",{transform:`translate(${x} ${y}) scale(${s})`});if(palm){path(g,"M0 0 Q-15 -40 -8 -94","none",{stroke:"#8b6044","stroke-width":9});for(let i=0;i<7;i++){let a=-2.8+i*.48;path(g,`M-8 -92 Q${Math.cos(a)*35} ${-110+Math.sin(a)*8} ${Math.cos(a)*66} ${-103+Math.sin(a)*26}`,"none",{stroke:"#287c4e","stroke-width":7,"stroke-linecap":"round"})}}else{path(g,"M0 0 L4 -64","none",{stroke:"#81553e","stroke-width":9});[[0,-72,34],[ -23,-56,25],[22,-54,27],[0,-96,24]].forEach(([x,y,r],i)=>E(g,"circle",{cx:x,cy:y,r,fill:["#39834d","#5a9b4e","#76ae55"][i%3]}))}return g}
+function hut(p,x,y,s=1,stilt=false){let g=E(p,"g",{transform:`translate(${x} ${y}) scale(${s})`});path(g,"M-42 -34 L0 -67 L43 -34 L36 0 L-36 0Z","#9b704f",{stroke:"#694d3b","stroke-width":2});path(g,"M-52 -35 L0 -78 L52 -35Z","#5b4436");E(g,"rect",{x:-9,y:-27,width:18,height:27,fill:"#493c32"});if(stilt)for(let x of [-31,-12,12,31])E(g,"path",{d:`M${x} 0v40`,stroke:"#76513c","stroke-width":5})}
+function mountain(p,x,y,w,h,color="#4b8173",snow=false){let g=E(p,"g",{});path(g,`M${x-w} ${y} L${x} ${y-h} L${x+w} ${y}Z`,color);path(g,`M${x} ${y-h} L${x+15} ${y-h+42} L${x+3} ${y-h+33} L${x-10} ${y-h+49} L${x-25} ${y-h+29}Z`,snow?"url(#snow)":"#80a88a",{opacity:snow?".98":".48"});if(snow)path(g,`M${x} ${y-h} L${x-25} ${y-h+29} L${x-6} ${y-h+22}Z`,"#fff")}
+function islandBase(p){path(p,"M90 560 Q210 490 390 505 Q570 455 770 492 Q980 430 1190 505 Q1320 525 1380 600 L1330 650 Q1120 705 950 676 Q720 730 520 680 Q280 720 120 645Z","url(#land)");path(p,"M90 560 Q210 490 390 505 Q570 455 770 492 Q980 430 1190 505 Q1320 525 1380 600 L1330 650 Q1120 705 950 676 Q720 730 520 680 Q280 720 120 645Z","none",{stroke:"#d4e99c","stroke-width":10,opacity:.65});path(p,"M120 642 Q330 710 530 678 Q740 738 950 677 Q1150 707 1335 648 L1324 687 Q1100 754 940 720 Q710 772 505 716 Q270 756 135 690Z","url(#cliff)")}
+function west(p){islandBase(p);mountain(p,600,510,180,270);mountain(p,790,515,150,205,"#5c8b79");mountain(p,1050,520,150,170,"#477f75");path(p,"M220 630 Q400 590 510 620 T820 615 T1190 610","none",{stroke:"#d7c27b","stroke-width":18,"stroke-linecap":"round"});path(p,"M220 630 Q400 590 510 620 T820 615 T1190 610","none",{stroke:"#f1dda0","stroke-width":8,"stroke-linecap":"round"});for(let i=0;i<12;i++)tree(p,180+i*95,580+(i%3)*26,.65+(i%3)*.12,i%4===0);hut(p,405,610,.9,true);hut(p,490,624,.72,true);let b=E(p,"g",{transform:"translate(900 570)"});E(b,"rect",{x:-72,y:-62,width:144,height:65,rx:3,fill:"#eee8d9",stroke:"#8d8171","stroke-width":3});E(b,"path",{d:"M-82 -62L0 -100L82 -62Z",fill:"#9e5c47"});for(let i=0;i<6;i++)E(b,"rect",{x:-60+i*22,y:-45,width:12,height:22,fill:"#6b8583"});E(p,"path",{d:"M700 590l0 -82 M690 510h20",stroke:"#eee","stroke-width":5});E(p,"path",{d:"M700 508v-45h24v45",fill:"#df3447"})}
+function papua(p){islandBase(p);mountain(p,700,510,260,380,"#739e9d",true);mountain(p,930,520,220,300,"#628e91",true);mountain(p,470,530,170,220,"#527c79");for(let i=0;i<15;i++)tree(p,140+i*80,565+(i%4)*25,.65+(i%3)*.15,i%5===0);hut(p,430,610,1.25);hut(p,610,625,1.12);hut(p,800,615,1.05);E(p,"g",{transform:"translate(1120 570)"});let bird=E(p,"g",{transform:"translate(1120 570)"});E(bird,"path",{d:"M0 0q-45 -45 -74 -5q30 -10 55 25q-4 30 20 48q17 -38 -1 -68q32 -12 53 -47q-38 8 -53 47",fill:"#d84a39"});E(bird,"circle",{cx:4,cy:-2,r:7,fill:"#f2ce56"})}
+function borneo(p){islandBase(p);for(let i=0;i<18;i++)tree(p,100+i*72,560+(i%5)*28,.8+(i%3)*.15);let h=E(p,"g",{transform:"translate(700 580)"});E(h,"path",{d:"M-160 -85L0 -150L160 -85L140 5H-140Z",fill:"#a57c54",stroke:"#654b39","stroke-width":5});E(h,"path",{d:"M-180 -86L0 -178L180 -86L150 -73L0 -143L-150 -73Z",fill:"#543d30"});for(let i=0;i<9;i++)E(h,"path",{d:`M${-120+i*30} -72v72`,stroke:"#654936","stroke-width":5});E(h,"path",{d:"M-130 5v88 M-70 5v88 M0 5v88 M70 5v88 M130 5v88",stroke:"#76523c","stroke-width":8"});E(h,"path",{d:"M-140 93h280",stroke:"#76523c","stroke-width":9});for(let i=0;i<8;i++)tree(p,180+i*150,540+(i%3)*20,.9,false)}
+function jakarta(p){islandBase(p);for(let i=0;i<9;i++)tree(p,150+i*135,570+(i%3)*24,.72+(i%2)*.2);let mon=E(p,"g",{transform:"translate(1000 570)"});E(mon,"rect",{x:-17,y:-145,width:34,height:145,fill:"#eee8d7"});E(mon,"rect",{x:-26,y:-158,width:52,height:17,fill:"#d5c6a5"});E(mon,"path",{d:"M-16 -145L0 -190L16 -145Z",fill:"#eee8d7"});E(mon,"path",{d:"M-7 -184l7 -16 7 16Z",fill:"#e5b94d"});let b=E(p,"g",{transform:"translate(530 575)"});E(b,"rect",{x:-130,y:-75,width:260,height:80,fill:"#eee9dc",stroke:"#b5a99b","stroke-width":3});E(b,"path",{d:"M-145 -75L-100 -120H100L145 -75Z",fill:"#a45f4d"});for(let i=0;i<9;i++)E(b,"rect",{x:-110+i*27,y:-55,width:15,height:37,fill:"#607b7d"});E(b,"rect",{x:-16,y:-45,width:32,height:50,fill:"#92745d"});E(p,"path",{d:"M280 550v-78",stroke:"#fff","stroke-width":4});E(p,"path",{d:"M280 472h60v38h-60Z",fill:"#ed3948"});E(p,"path",{d:"M280 491h60v19h-60Z",fill:"#fff"})}
+const builders=[west,papua,borneo,jakarta];
+const places=[
+{name:"WEST JAVA",desc:"Volcanic highlands, coastal villages and a rich cultural heritage come together in West Java.",cards:[["Wayang Golek","Traditional puppet art"],["Lembang Hills","Mountain village life"],["Gedung Sate","A landmark of Bandung"],["Volcanic Peaks","The highlands of Java"]]},
+{name:"PAPUA",desc:"Discover a land of soaring mountains, ancient traditions and extraordinary wildlife.",cards:[["Bird of Paradise","A rare island wonder"],["Papuan Houses","Traditional highland homes"],["Baliem Valley","Life in the highlands"],["Snowy Peaks","The mountain ranges"]]},
+{name:"BORNEO",desc:"Explore ancient rainforests, remarkable wildlife and the rich culture of river communities.",cards:[["Orangutan","A forest guardian"],["River Journey","Life along the water"],["Longhouse","The home of a community"],["Rainforest","A world of green"]]},
+{name:"JAKARTA",desc:"A captivating blend of heritage and modern life, where historic landmarks meet the energy of Indonesia’s capital.",cards:[["City People","The rhythm of the capital"],["Traditional Food","Flavours of Jakarta"],["Kota Tua","Stories from old town"],["Monas","The national monument"]]}
+];
+const palettes=[["#1ba9bb","#67d8c3"],["#3154c9","#68d9d4"],["#d33e91","#f3a28b"],["#b72da0","#f3a08e"]];
+const thumbs=[
+["#a8c77b","#e6d29c"],["#d0b080","#8bbd86"],["#e2c18c","#7fb6a1"],["#6ca5a0","#b5d0ad"]
+];
+let active=0,zoomed=false;
+function renderCards(){const g=$("#gallery");g.innerHTML="";places[active].cards.forEach((c,i)=>{let a=el("article",{class:"postcard"+(i===1?" selected":""),style:`--tilt:${[-9,-4,4,9][i]}deg;--c1:${thumbs[i][0]};--c2:${thumbs[i][1]}`},g);el("span",{class:"pin"},a).textContent=String(i+1).padStart(2,"0");let th=el("div",{class:"thumb"},a);let svg=el("svg",{viewBox:"0 0 140 90"},th);el("path",{d:"M0 66L32 37L55 58L86 24L140 65V90H0Z",fill:["#6c9c65","#719d62","#67966a","#5c8c67"][i]},svg);el("path",{d:"M0 73Q35 55 68 73T140 67V90H0Z",fill:"#47794f"},svg);el("circle",{cx:105,cy:18,r:10,fill:"#fff8"},svg);el("strong",{},a).textContent=c[0];el("small",{},a).textContent=c[1];a.onclick=()=>{g.querySelectorAll(".postcard").forEach(x=>x.classList.remove("selected"));a.classList.add("selected");zoomed=true;$("#camera").style.transform=`translate(0px, -18px) scale(1.12)`;setTimeout(()=>{$("#camera").style.transform="translate(0px,0px) scale(1)"},1200)}})}
+function go(n){active=(n+4)%4;const p=places[active],pal=palettes[active];$("#app").dataset.place=active;$("#title").textContent=p.name;$("#number").textContent=String(active+1).padStart(2,"0");$("#count").textContent=String(active+1).padStart(2,"0");$("#description").textContent=p.desc;$("#sky").style.background=`linear-gradient(180deg,${pal[0]},${pal[1]})`;$("#main-island").innerHTML="";$("#far-islands").innerHTML="";$("#foreground").innerHTML="";builders[active]($("#main-island"));for(let i=0;i<3;i++){let q=E($("#far-islands"),"g",{transform:`translate(${-210+i*570} ${i%2?90:30}) scale(.34)`,opacity:.82});path(q,"M0 560Q170 450 350 540L420 610Q180 690 0 610Z","#75b77a");for(let j=0;j<4;j++)tree(q,55+j*90,550+(j%2)*20,.8)}$("#camera").style.transform="translate(0,0) scale(1)";renderCards()}
+$("#next").onclick=()=>go(active+1);$("#prev").onclick=()=>go(active-1);
+let wheel=false;window.addEventListener("wheel",e=>{if(wheel)return;wheel=true;go(active+(e.deltaY>0?1:-1));setTimeout(()=>wheel=false,1250)},{passive:true});let start=0;window.addEventListener("touchstart",e=>start=e.touches[0].clientY,{passive:true});window.addEventListener("touchend",e=>{let d=start-e.changedTouches[0].clientY;if(Math.abs(d)>65)go(active+(d>0?1:-1))},{passive:true});let down=false,x=0;$("#scene").addEventListener("pointerdown",e=>{down=true;x=e.clientX});$("#scene").addEventListener("pointerup",e=>{if(!down)return;let d=e.clientX-x;down=false;if(Math.abs(d)>90)go(active+(d<0?1:-1))});go(0);
 </script></body></html>
